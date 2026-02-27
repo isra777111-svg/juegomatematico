@@ -1,0 +1,634 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Luckiest+Guy&display=swap');
+
+:root {
+    --azul: #2980b9;
+    --azul-glow: rgba(41, 128, 185, 0.5);
+    --rojo: #c0392b;
+    --rojo-glow: rgba(192, 57, 43, 0.5);
+    --fondo: #f0f4f8;
+    --verde: #27ae60;
+    --blanco: rgba(255, 255, 255, 0.9);
+    --sombra: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --text-primary: #2c3e50;
+}
+
+body {
+    font-family: 'Outfit', 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at center, #ffffff 0%, #dbeafe 100%);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin: 3px 0;
+    font-family: 'Luckiest Guy', cursive;
+    font-size: clamp(2rem, 7vh, 3.8rem);
+    text-align: center;
+    color: #f1c40f;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* Efecto 3D Dinámico */
+    text-shadow:
+        0 2px 0 #d35400,
+        0 4px 0 #a04000,
+        0 6px 0 #873600,
+        0 8px 12px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(to bottom, #f1c40f 20%, #e67e22 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.2));
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: default;
+    user-select: none;
+}
+
+h1:hover {
+    transform: scale(1.05) rotate(-1deg);
+    filter: brightness(1.1);
+}
+
+/* Modal de Inicio */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(44, 62, 80, 0.9) 0%, rgba(0, 0, 0, 0.95) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 32px;
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+}
+
+.opcion-grupo {
+    margin-bottom: 20px;
+}
+
+.opcion-grupo p {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+select {
+    padding: 12px 15px;
+    width: 100%;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--azul);
+    background: white;
+    box-shadow: 0 0 0 4px var(--azul-glow);
+}
+
+.botones-dif {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.btn-dif {
+    padding: 12px 10px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #64748b;
+    transition: all 0.2s;
+}
+
+.btn-dif:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.btn-dif.active {
+    background: var(--azul);
+    color: white;
+    border-color: var(--azul);
+    box-shadow: 0 4px 12px var(--azul-glow);
+    transform: translateY(-2px);
+}
+
+.boton-lanzar {
+    background: linear-gradient(135deg, var(--verde), #219150);
+    color: white;
+    border: none;
+    padding: 18px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    border-radius: 16px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    box-shadow: 0 10px 15px -3px rgba(39, 174, 96, 0.3);
+}
+
+.boton-lanzar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 25px -5px rgba(39, 174, 96, 0.4);
+    filter: brightness(1.1);
+}
+
+.boton-lanzar:active {
+    transform: translateY(0);
+}
+
+/* Juego */
+#contenedor-juego {
+    width: 100%;
+    max-width: 1100px;
+    height: calc(100vh - 80px);
+    /* Ajuste dinámico al alto de pantalla */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* Espaciado reducido para ahorrar espacio vertical */
+    justify-content: space-between;
+}
+
+.marcador-equipos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Centrado vertical de los 3 elementos */
+    font-size: clamp(1rem, 4vh, 1.8rem);
+    font-weight: 900;
+    margin-bottom: 2px;
+}
+
+.txt-azul {
+    color: var(--azul);
+}
+
+.txt-rojo {
+    color: var(--rojo);
+}
+
+#pista {
+    width: 100%;
+    height: clamp(150px, 25vh, 200px);
+    /* Espacio ampliado para la imagen */
+    background: #fff;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.12);
+    margin: 0;
+    flex-shrink: 0;
+    border: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+/* --- ANIMACIÓN DE LA CUERDA --- */
+#cuerda {
+    width: 90%;
+    /* Ajuste responsive */
+    max-width: 600px;
+    height: 100%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+    display: flex;
+    align-items: center;
+    z-index: 2;
+}
+
+.cuerda-viva {
+    animation: tensionCuerda 3s ease-in-out infinite;
+}
+
+@keyframes tensionCuerda {
+
+    0%,
+    100% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(-52%) rotate(0.5deg);
+    }
+
+    75% {
+        transform: translateX(-48%) rotate(-0.5deg);
+    }
+}
+
+.tiron-izquierda {
+    animation: tironIzquierda 0.4s ease-out !important;
+}
+
+.tiron-derecha {
+    animation: tironDerecha 0.4s ease-out !important;
+}
+
+@keyframes tironIzquierda {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    20% {
+        transform: translateX(-60%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes tironDerecha {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    20% {
+        transform: translateX(-40%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+#cuerda img {
+    width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.2));
+}
+
+.marca-meta {
+    position: absolute;
+    height: 100%;
+    width: 15px;
+    z-index: 1;
+    opacity: 0.4;
+}
+
+.meta-azul {
+    left: 0;
+    background: var(--azul);
+}
+
+.meta-roja {
+    right: 0;
+    background: var(--rojo);
+}
+
+/* Paneles y Teclado */
+#paneles-equipos {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.panel {
+    flex: 1;
+    padding: clamp(10px, 3vw, 25px);
+    border-radius: 24px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--sombra);
+    border: 2px solid transparent;
+}
+
+.equipo-1 {
+    background: linear-gradient(145deg, var(--azul), #1a5276);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.equipo-2 {
+    background: linear-gradient(145deg, var(--rojo), #7b241c);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pregunta {
+    font-size: clamp(1.4rem, 5vh, 2.5rem);
+    /* Escalado basado en el alto (vh) */
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+input {
+    width: 90%;
+    padding: 8px;
+    font-size: 1.5rem;
+    text-align: center;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 10px;
+}
+
+.btn-verificar {
+    width: 90%;
+    padding: 12px;
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+    width: 95%;
+}
+
+.tecla {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: clamp(5px, 1.2vh, 15px) 0;
+    /* Padding vertical muy reducido basado en vh */
+    font-size: clamp(1.2rem, 3.5vh, 2rem);
+    /* Fuente escalable */
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.1s;
+    user-select: none;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.tecla:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0.2);
+    background: #f1c40f;
+}
+
+.tecla-c {
+    background: #e67e22;
+    color: white;
+}
+
+#mensaje-victoria {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+#texto-ganador {
+    font-size: clamp(2rem, 8vw, 4rem);
+    text-align: center;
+}
+
+.boton-reinicio {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 10px;
+    background: var(--verde);
+    color: white;
+    border: none;
+}
+
+/* Estilos del Temporizador */
+#contenedor-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    /* Fondo eliminado */
+    color: #2c3e50;
+    padding: 0;
+    width: fit-content;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    box-shadow: none;
+    /* Sombra eliminada */
+    border: none;
+    /* Borde eliminado */
+}
+
+#timer {
+    font-size: clamp(2rem, 6vh, 3.2rem);
+    /* Tamaño ampliado significativamente */
+    color: #2c3e50;
+    /* Color oscuro por defecto */
+    min-width: 50px;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+#label-timer {
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Animación de Tiempo Bajo */
+.tiempo-bajo #timer {
+    color: #e74c3c !important;
+    animation: latidoTimer 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes latidoTimer {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+/* Gestión de Turnos */
+.panel {
+    transition: all 0.4s ease;
+    filter: grayscale(0.8);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.panel.activo {
+    filter: grayscale(0);
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.panel.activo.equipo-1 {
+    border: 4px solid #fff;
+}
+
+.panel.activo.equipo-2 {
+    border: 4px solid #fff;
+}
+
+/* Feedbacks de Respuesta */
+.panel.acierto {
+    animation: pulsoAcierto 0.3s ease-out;
+}
+
+.panel.error-sacudida {
+    animation: sacudidaError 0.4s ease-in-out;
+}
+
+@keyframes pulsoAcierto {
+    0% {
+        transform: scale(1.02);
+        background-color: var(--verde);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes sacudidaError {
+
+    0%,
+    100% {
+        transform: scale(1.02) translateX(0);
+    }
+
+    25% {
+        transform: scale(1.02) translateX(-8px);
+    }
+
+    75% {
+        transform: scale(1.02) translateX(8px);
+    }
+}
+
+/* Ocultar el teclado del jugador inactivo */
+.panel:not(.activo) .teclado {
+    display: none;
+    /* Cambiado de visibility a display para liberar espacio REAL */
+}
+
+/* Media Query para pantallas pequeñas (móviles) */
+@media (max-width: 768px) {
+    #paneles-equipos {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .pregunta {
+        font-size: 2.2rem;
+        margin-bottom: 5px;
+    }
+
+    .teclado {
+        gap: 6px;
+    }
+
+    .tecla {
+        padding: 12px 0;
+        font-size: 1.8rem;
+    }
+
+    #pista {
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    #pista {
+        height: 80px;
+    }
+
+    .tecla {
+        font-size: 1.5rem;
+        padding: 10px 0;
+    }
+}
+
+/* Ajuste para pantallas muy bajitas (Landscape en móviles) */
+@media (max-height: 500px) {
+    .teclado {
+        display: none;
+    }
+
+    /* Oculta teclado en pantallas muy bajas para priorizar la pregunta */
+    #pista {
+        height: 60px;
+    }
+}
+
+/* Estilos para el crédito del desarrollador */
+.desarrollador {
+    font-size: 0.9rem;
+    color: #0374a8d2;
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 500;
+    opacity: 1;
+}
+
+#contenedor-juego .desarrollador {
+    margin-top: auto;
+    padding-bottom: 5px;
+}

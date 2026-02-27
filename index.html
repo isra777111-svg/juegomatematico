@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>La Cuerda Matemática</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>La Cuerda Matemática</h1>
+
+    <div id="pantalla-inicio" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Configuración del Juego</h2>
+
+            <div class="opcion-grupo">
+                <p>Selecciona Operación:</p>
+                <select id="select-operacion">
+                    <option value="suma">Suma (+)</option>
+                    <option value="resta">Resta (-)</option>
+                    <option value="multi">Multiplicación (×)</option>
+                    <option value="mix">Mezclado</option>
+                </select>
+            </div>
+
+            <div class="opcion-grupo">
+                <p>Nivel de Dificultad:</p>
+                <div class="botones-dif">
+                    <button class="btn-dif active" onclick="setDificultad(1, this)">Fácil</button>
+                    <button class="btn-dif" onclick="setDificultad(2, this)">Medio</button>
+                    <button class="btn-dif" onclick="setDificultad(3, this)">Difícil</button>
+                </div>
+            </div>
+
+            <button class="boton-lanzar" onclick="iniciarJuego()">¡EMPEZAR!</button>
+            <p class="desarrollador">Desarrollado por Israel Condori Gonzales</p>
+        </div>
+    </div>
+
+    <div id="contenedor-juego" style="display: none;">
+        <div class="marcador-equipos">
+            <span class="txt-azul">Equipo 1</span>
+            <div id="contenedor-timer">
+                <span id="timer">12</span>
+            </div>
+            <span class="txt-rojo">Equipo 2</span>
+        </div>
+
+        <div id="pista">
+            <div class="marca-meta meta-azul"></div>
+            <div class="marca-meta meta-roja"></div>
+            <div id="cuerda" class="cuerda-viva">
+                <img src="cuerda.png" alt="Cuerda">
+            </div>
+        </div>
+
+        <div id="paneles-equipos">
+            <div class="panel equipo-1">
+                <div id="pregunta-e1" class="pregunta">? + ?</div>
+                <input type="number" id="resp-e1" placeholder="?" readonly>
+                <button class="btn-verificar" onclick="verificar(1)">Comprobar</button>
+                <div class="teclado" onclick="manejarTeclado(event, 'resp-e1')">
+                    <div class="tecla">1</div>
+                    <div class="tecla">2</div>
+                    <div class="tecla">3</div>
+                    <div class="tecla">4</div>
+                    <div class="tecla">5</div>
+                    <div class="tecla">6</div>
+                    <div class="tecla">7</div>
+                    <div class="tecla">8</div>
+                    <div class="tecla">9</div>
+                    <div class="tecla">0</div>
+                    <div class="tecla tecla-c" style="grid-column: span 2">C</div>
+                </div>
+            </div>
+
+            <div class="panel equipo-2">
+                <div id="pregunta-e2" class="pregunta">? + ?</div>
+                <input type="number" id="resp-e2" placeholder="?" readonly>
+                <button class="btn-verificar" onclick="verificar(2)">Comprobar</button>
+                <div class="teclado" onclick="manejarTeclado(event, 'resp-e2')">
+                    <div class="tecla">1</div>
+                    <div class="tecla">2</div>
+                    <div class="tecla">3</div>
+                    <div class="tecla">4</div>
+                    <div class="tecla">5</div>
+                    <div class="tecla">6</div>
+                    <div class="tecla">7</div>
+                    <div class="tecla">8</div>
+                    <div class="tecla">9</div>
+                    <div class="tecla">0</div>
+                    <div class="tecla tecla-c" style="grid-column: span 2">C</div>
+                </div>
+            </div>
+        </div>
+        <p class="desarrollador">Desarrollado por Israel Condori Gonzales</p>
+    </div>
+
+    <div id="mensaje-victoria">
+        <h2 id="texto-ganador">¡Gana el Equipo!</h2>
+        <button class="boton-reinicio" onclick="location.reload()">Configurar Nuevo Juego</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
